@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'courses',  
     'django.contrib.humanize', 
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -57,13 +58,14 @@ ROOT_URLCONF = 'online_courses.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],  # yoki os.path.join(BASE_DIR, 'templates')
+        'DIRS': [os.path.join(BASE_DIR, 'templates')],  # umumiy templates papkasi
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',  # ⚠️ kerak
+                'django.contrib.auth.context_processors.auth',  # ⚠️ kerak
+                'django.contrib.messages.context_processors.messages',  # ⚠️ kerak
             ],
         },
     },
