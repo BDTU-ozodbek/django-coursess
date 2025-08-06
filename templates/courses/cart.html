@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Savatcha{% endblock %}
+
+{% block content %}
+<h2>Savatchangiz</h2>
+
+{% if courses %}
+    <ul class="list-group">
+        {% for course in courses %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ course.title }}
+            <span class="badge bg-primary rounded-pill">{{ course.price }} so'm</span>
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Savatchangiz bo'sh.</p>
+{% endif %}
+
+<a href="{% url 'course_list' %}" class="btn btn-secondary mt-3">Kurslarga qaytish</a>
+{% endblock %}
